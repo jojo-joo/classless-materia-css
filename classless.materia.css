@@ -4,10 +4,33 @@
     color-scheme: light dark;
 }
 
+/* the header toggle sets data-theme on <html>; light-dark() follows color-scheme */
+:root[data-theme="dark"] {
+    color-scheme: dark;
+}
+
+:root[data-theme="light"] {
+    color-scheme: light;
+}
+
 body {
     color: light-dark(#333, #c2c7d0);
     background: light-dark(#fff, #121212);
     font-family: Arial, sans-serif;
+}
+
+/* Page padding, like pico's block spacing (1rem all around) */
+body > main {
+    padding: 1rem;
+}
+
+/* Tabs: plain text colour unless current, then the button accent */
+nav a {
+    color: inherit;
+}
+
+nav a[aria-current="page"] {
+    color: var(--mc);
 }
 
 input, select, textarea { font-family: inherit; font-size: 1rem; color: inherit; }
@@ -139,7 +162,9 @@ input[type=file]::-webkit-file-upload-button {
 
 button,
 input[type=submit],
-input[type=reset] {
+input[type=reset],
+input[type=button],
+summary {
     box-sizing: border-box;
     width: 100%;
     border: 0;
@@ -149,6 +174,14 @@ input[type=reset] {
     font-size: 1.2rem;
     text-align: center;
     cursor: pointer;
+}
+
+/* action buttons inside an inline group (x-format: "button" + x-inline) share the row */
+fieldset[data-inline]>button,
+fieldset[data-inline]>input[type=button] {
+    flex: 1 1 0;
+    min-width: 0;
+    width: auto;
 }
 
 [role=switch] {
@@ -175,11 +208,10 @@ input[type=reset] {
     }
 }
 
-/* Accordion */
+/* Accordion: headers reuse the button look, only the chevron is extra */
 summary {
-    line-height: 1rem;
+    padding: 0 .25rem;
     list-style: none;
-    cursor: pointer;
 }
 
 summary::-webkit-details-marker { display: none; }
@@ -189,21 +221,34 @@ summary::after {
     float: right;
     width: 1rem;
     height: 1rem;
-    margin-inline-start: .5rem;
+    margin-top: .7rem;
     transform: rotate(-90deg);
-    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238891a4' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E") right center / 1rem no-repeat;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E") right center / 1rem no-repeat;
 }
 
 details[open] > summary {
-    margin-bottom: 1rem;
-    color: var(--mc-outline);
+    margin-bottom: 0;
+}
+
+/* keep neighbouring panel headers apart, like stacked buttons */
+details+details {
+    margin-top: .5rem;
 }
 
 details[open] > summary::after { transform: rotate(0); }
 
 summary:focus-visible {
-    outline: 2px solid var(--mc);
-    outline-offset: 2px;
+    outline: 2px solid #fff;
+    outline-offset: -3px;
+}
+
+kbd {
+    display: inline-block;
+    padding: .5rem;
+    border-radius: .25rem;
+    background: light-dark(#333, #c2c7d0);
+    color: light-dark(#fff, #121212);
+     font: inherit;
 }
 
 /* Divider */

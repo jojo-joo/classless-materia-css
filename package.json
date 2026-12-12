@@ -1,0 +1,11 @@
+{
+  "name": "classless-materia-css",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "minify": "node minify-css.js"
+  },
+  "devDependencies": {
+    "lightningcss": "^1.30.2"
+  }
+}
