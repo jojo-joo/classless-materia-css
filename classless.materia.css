@@ -168,9 +168,6 @@ input[type=file]::-webkit-file-upload-button {
     display: none;
 }
 
-button,
-input[type=submit],
-input[type=reset],
 input[type=button],
 summary {
     box-sizing: border-box;
@@ -245,21 +242,4 @@ details[open] > summary::after { transform: rotate(0); }
 summary:focus-visible {
     outline: 2px solid #fff;
     outline-offset: -3px;
-}
-
-kbd {
-    display: inline-block;
-    padding: .5rem;
-    border-radius: .25rem;
-    background: light-dark(#333, #c2c7d0);
-    color: light-dark(#fff, #121212);
-     font: inherit;
-}
-
-/* Divider */
-hr {
-    height: 0;
-    margin: 1rem 0;
-    border: 0;
-    border-top: 1px solid light-dark(#0000001f, #ffffff1f);
 }
