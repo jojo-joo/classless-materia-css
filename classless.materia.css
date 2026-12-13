@@ -49,68 +49,6 @@ fieldset {
     min-inline-size: 0;
 }
 
-/* Checkboxes & radios */
-fieldset:has(> label > :is([type=checkbox], [type=radio])) {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: .375rem;
-    margin-block: 4px;
-}
-
-label:has(> :is([type=checkbox], [type=radio])),
-:is([type=checkbox], [type=radio]) ~ label {
-    cursor: pointer;
-}
-
-:is([type=checkbox], [type=radio]) ~ label {
-    display: inline-block;
-    margin-inline-end: 1em;
-}
-
-input:is([type=checkbox], [type=radio]):not([role=switch]) {
-    appearance: none;
-    box-sizing: border-box;
-    width: 1.25em;
-    height: 1.25em;
-    margin: -.125em .5em 0 0;
-    padding: 0;
-    border: 2px solid var(--mc-outline);
-    border-radius: .25em;
-    background: transparent no-repeat center;
-    vertical-align: middle;
-    cursor: pointer;
-
-    &:checked {
-        border-color: var(--mc);
-        background-color: var(--mc);
-        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='20 6 9 17 4 12'/%3E%3C/svg%3E");
-        background-size: .75em;
-    }
-
-    &[type=checkbox]:indeterminate {
-        border-color: var(--mc);
-        background-color: var(--mc);
-        background-image: linear-gradient(#fff, #fff);
-        background-size: .7em 2px;
-    }
-
-    &[type=radio] { border-radius: 50%; }
-
-    &[type=radio]:checked {
-        border-width: .35em;
-        background-color: #fff;
-        background-image: none;
-    }
-
-    &:focus-visible { outline: 2px solid var(--mc); outline-offset: 2px; }
-
-    &:disabled { opacity: .38; cursor: not-allowed; }
-}
-
-label[aria-disabled=true] { opacity: .38; cursor: not-allowed; }
-label[aria-disabled=true] input:is([type=checkbox], [type=radio]):disabled { opacity: 1; }
-
 input:not([type=checkbox], [type=radio]),
 select:not([multiple], [size]) {
     width: 100%;
@@ -179,6 +117,7 @@ summary {
     font-size: 1.2rem;
     text-align: center;
     cursor: pointer;
+    margin: 4px 0;
 }
 
 /* action buttons inside an inline group (x-format: "button" + x-inline) share the row */
